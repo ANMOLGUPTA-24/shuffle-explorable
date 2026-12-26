@@ -34,7 +34,7 @@ function drawChart() {
     const text = `${withCommas(counts[i])} ${counts[i] === 1 ? "shuffle" : "shuffles"} (${share.toFixed(1)}%)`;
     column.querySelector(".bar").style.height = `${(counts[i] / tallest) * 100}%`;
     column.querySelector(".tip").textContent = text;
-    column.setAttribute("aria-label", `${columnName(i)} repeats: ${text}`);
+    column.setAttribute("aria-label", `${columnName(i)} ${i === 1 ? "repeat" : "repeats"}: ${text}`);
   });
   document.getElementById("chartTable").replaceChildren(
     ...counts.map((count, i) => {
@@ -109,6 +109,7 @@ guessInput.addEventListener("input", showGuess);
 document.getElementById("lockGuess").addEventListener("click", () => {
   guessBox.hidden = true;
   machine.hidden = false;
+  document.getElementById("shuffleOnce").focus({ preventScroll: true });
 });
 document.getElementById("shuffleOnce").addEventListener("click", () => {
   showLastShuffle(runShuffle());
@@ -116,7 +117,10 @@ document.getElementById("shuffleOnce").addEventListener("click", () => {
   machineResult.textContent = "";
 });
 document.getElementById("shuffleMany").addEventListener("click", shuffleMany);
-document.getElementById("resetMachine").addEventListener("click", resetMachine);
+document.getElementById("resetMachine").addEventListener("click", () => {
+  resetMachine();
+  guessInput.focus();
+});
 
 buildChart();
 showGuess();

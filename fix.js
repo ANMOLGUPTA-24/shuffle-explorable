@@ -129,6 +129,7 @@ function guessNext(artist) {
       : " See the pattern? The same five artists just go round and round.";
   }
   drawHidden();
+  if (guesses.length === GUESSES) newPlaylist.focus({ preventScroll: true });
 }
 
 ARTISTS.forEach((artist) => {
@@ -143,6 +144,9 @@ gapInput.addEventListener("input", () => {
   showRule();
   startGuessing();
 });
-newPlaylist.addEventListener("click", startGuessing);
+newPlaylist.addEventListener("click", () => {
+  startGuessing();
+  artistButtons.children[0].focus({ preventScroll: true });
+});
 showRule();
 startGuessing();

@@ -75,6 +75,7 @@ function showCoinResult() {
   flipRealCoin();
   flipButtons.hidden = true;
   coinResult.hidden = false;
+  document.getElementById("flipReal").focus({ preventScroll: true });
 }
 
 function addFlip(side) {
@@ -95,5 +96,8 @@ function restartCoin() {
 document.getElementById("heads").addEventListener("click", () => addFlip("H"));
 document.getElementById("tails").addEventListener("click", () => addFlip("T"));
 document.getElementById("flipReal").addEventListener("click", flipRealCoin);
-document.getElementById("restartCoin").addEventListener("click", restartCoin);
+document.getElementById("restartCoin").addEventListener("click", () => {
+  restartCoin();
+  document.getElementById("heads").focus();
+});
 restartCoin();
