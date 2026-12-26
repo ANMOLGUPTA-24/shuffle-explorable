@@ -1,4 +1,5 @@
 const BATCH = 1000;
+const BATCH_TIME = 1800; // milliseconds
 const LAST_COLUMN = 8; // this column means "8 or more"
 const guessInput = document.getElementById("noRepeatGuess");
 const machine = document.getElementById("machine");
@@ -60,17 +61,20 @@ function showMachineResult() {
 }
 
 function shuffleMany() {
-  const target = shuffleTotal + BATCH;
-  const step = matchMedia("(prefers-reduced-motion: reduce)").matches ? BATCH : 10;
+  const before = shuffleTotal;
+  const startTime = performance.now();
+  const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : BATCH_TIME;
   machineButtons.forEach((button) => (button.disabled = true));
   machineResult.textContent = "";
 
   function frame() {
+    const done = Math.min(1, (performance.now() - startTime) / duration);
+    const goal = before + Math.max(1, Math.round(done * BATCH));
     let songs;
-    for (let i = 0; i < step && shuffleTotal < target; i++) songs = runShuffle();
-    showLastShuffle(songs);
+    while (shuffleTotal < goal) songs = runShuffle();
+    if (songs) showLastShuffle(songs);
     drawChart();
-    if (shuffleTotal < target) return requestAnimationFrame(frame);
+    if (done < 1) return requestAnimationFrame(frame);
     machineButtons.forEach((button) => (button.disabled = false));
     showMachineResult();
   }
