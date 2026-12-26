@@ -29,3 +29,21 @@ function shuffleWithoutRepeats(songs) {
   while (countRepeats(mixed) > 0) mixed = shuffle(songs);
   return mixed;
 }
+
+function makeSongList(songs, label) {
+  const list = document.createElement("ol");
+  list.setAttribute("aria-label", label);
+  songs.forEach((artist) => {
+    const song = document.createElement("li");
+    song.className = `song artist-${artist}`;
+    song.textContent = artist;
+    list.append(song);
+  });
+  return list;
+}
+
+function markRepeats(box, songs) {
+  box.querySelectorAll(".song").forEach((song, i) => {
+    if (isRepeat(songs, i)) song.classList.add("repeat");
+  });
+}

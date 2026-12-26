@@ -12,21 +12,12 @@ function drawPlaylist(box, songs, name) {
   const heading = document.createElement("h3");
   heading.textContent = name;
 
-  const list = document.createElement("ol");
-  list.setAttribute("aria-label", `${name} songs, by artist`);
-  songs.forEach((artist) => {
-    const song = document.createElement("li");
-    song.className = `song artist-${artist}`;
-    song.textContent = artist;
-    list.append(song);
-  });
-
   const pick = document.createElement("button");
   pick.textContent = `${name} is the real shuffle`;
   pick.addEventListener("click", () => choose(boxes.indexOf(box)));
 
   box.className = "playlist";
-  box.replaceChildren(heading, list, pick);
+  box.replaceChildren(heading, makeSongList(songs, `${name} songs, by artist`), pick);
 }
 
 function startRound() {
@@ -51,9 +42,7 @@ function choose(picked) {
     box.classList.add(real ? "real" : "arranged");
     box.querySelector("h3").textContent += real ? ": real shuffle" : ": arranged";
     box.querySelector("button").remove();
-    box.querySelectorAll(".song").forEach((song, s) => {
-      if (isRepeat(playlists[i], s)) song.classList.add("repeat");
-    });
+    markRepeats(box, playlists[i]);
   });
 
   const answer = correct ? "Yes!" : "Not this time.";
@@ -72,8 +61,8 @@ function showSummary() {
   progress.textContent = `You found the real shuffle ${times(score)} out of ${ROUNDS}.`;
   feedback.textContent =
     `Your ${ROUNDS} real shuffles had ${totalRepeats} back-to-back ${totalRepeats === 1 ? "repeat" : "repeats"} in total. ` +
-    "With playlists like these, a fair shuffle has about 3 on average, and about 96 out of every 100 shuffles have at least one. " +
-    "So a playlist with no repeats looks nicely mixed, but it is the one to be suspicious of.";
+    "The playlist with no repeats looks nicely mixed, but it is the one to be suspicious of. " +
+    "Real randomness has clumps in it.";
   nextButton.textContent = "Play again";
 }
 

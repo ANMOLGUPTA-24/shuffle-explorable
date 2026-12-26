@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Why doesn't random shuffle feel random?</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
   </head>
   <body>
     <main>
@@ -48,9 +48,44 @@
           </div>
         </div>
       </section>
+
+      <section aria-labelledby="machine-heading">
+        <h2 id="machine-heading">The streak machine</h2>
+        <p>One shuffle could just be bad luck, so let's do a lot of them. Before you start: out of 1,000 fair shuffles, how many will have no artist playing twice in a row?</p>
+
+        <div id="guessBox">
+          <label for="noRepeatGuess">My guess: <output id="guessValue"></output> out of 1,000</label>
+          <input type="range" id="noRepeatGuess" min="0" max="1000" step="10" value="500">
+          <button id="lockGuess">Lock in my guess</button>
+        </div>
+
+        <div id="machine" hidden>
+          <div class="buttons">
+            <button id="shuffleOnce">Shuffle once</button>
+            <button id="shuffleMany">Shuffle 1,000 times</button>
+            <button id="resetMachine">Start over</button>
+          </div>
+          <div class="playlist" id="lastShuffle"></div>
+          <figure>
+            <figcaption><strong>Back-to-back repeats in each shuffle.</strong> The red bar counts shuffles with no repeats.</figcaption>
+            <div class="chart" id="chart"></div>
+            <p class="axis">Repeats in one shuffle</p>
+          </figure>
+          <p class="progress" id="machineTotal"></p>
+          <p id="machineResult" aria-live="polite"></p>
+          <details>
+            <summary>See the numbers</summary>
+            <table>
+              <thead><tr><th scope="col">Repeats</th><th scope="col">Shuffles</th></tr></thead>
+              <tbody id="chartTable"></tbody>
+            </table>
+          </details>
+        </div>
+      </section>
     </main>
-    <script src="shuffle.js?v=2"></script>
-    <script src="spot.js?v=2"></script>
-    <script src="coin.js?v=2"></script>
+    <script src="shuffle.js?v=3"></script>
+    <script src="spot.js?v=3"></script>
+    <script src="coin.js?v=3"></script>
+    <script src="machine.js?v=3"></script>
   </body>
 </html>

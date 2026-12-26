@@ -42,6 +42,24 @@ section + section { margin-top: 96px; }
 .flip.T { background: var(--card); }
 .flip.empty { border: 2px dashed var(--line); }
 .flip.streak { outline: 3px solid #d1495b; outline-offset: 1px; }
+label { font-weight: 700; }
+input[type="range"] { display: block; width: 100%; max-width: 480px; margin: 14px 0 20px; accent-color: var(--ink); }
+figure { margin: 28px 0 0; }
+.chart { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); height: 260px; margin-top: 16px; }
+.column { position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
+.track { position: relative; flex: 1; margin-top: 30px; border-bottom: 2px solid var(--line); }
+.bar { position: absolute; bottom: 0; left: 50%; width: min(80%, 44px); transform: translateX(-50%); background: #2a78d6; border-radius: 4px 4px 0 0; }
+.column.none .bar { background: #d1495b; }
+.tick { text-align: center; font-weight: 600; }
+.tip { position: absolute; bottom: calc(100% + 4px); left: 50%; z-index: 1; display: none; padding: 4px 10px; transform: translateX(-50%); color: #fff; background: var(--ink); border-radius: 6px; font-size: 0.85rem; white-space: nowrap; }
+.column:hover .tip, .column:focus-visible .tip { display: block; }
+.column:first-child .tip { left: 0; transform: none; }
+.column:last-child .tip { right: 0; left: auto; transform: none; }
+.axis { max-width: none; margin-top: 4px; text-align: center; }
+details { margin-top: 20px; }
+summary { cursor: pointer; font-weight: 600; }
+table { margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 4px 24px 4px 0; text-align: left; border-bottom: 1px solid var(--line); }
 @media (max-width: 640px) {
   .playlist ol, .flips { grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: 12px; }
   .flip { font-size: 0.85rem; }
