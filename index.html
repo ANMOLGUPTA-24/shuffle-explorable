@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Why doesn't random shuffle feel random?</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Why doesn't random shuffle feel random?</h1>
+        <p>You press shuffle, and the same artist plays twice in a row. Then it happens again. Is your music app broken, or is this what random looks like?</p>
+      </header>
+
+      <section aria-labelledby="spot-heading">
+        <h2 id="spot-heading">Spot the real shuffle</h2>
+        <p>Each playlist has 20 songs by five artists, A to E. One was shuffled completely at random. The other was arranged to look well mixed. Which one is the real shuffle?</p>
+
+        <p class="progress" id="progress"></p>
+        <div class="playlist" id="playlist0"></div>
+        <div class="playlist" id="playlist1"></div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <button id="next" hidden></button>
+      </section>
+    </main>
+    <script src="shuffle.js"></script>
+    <script src="spot.js"></script>
+  </body>
+</html>
