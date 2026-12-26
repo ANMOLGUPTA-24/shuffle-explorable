@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Why doesn't random shuffle feel random?</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
   </head>
   <body>
     <main>
@@ -82,10 +82,37 @@
           </details>
         </div>
       </section>
+
+      <section aria-labelledby="fix-heading">
+        <h2 id="fix-heading">Fix the shuffle</h2>
+        <p>Let's stop artists from repeating so soon. Move the slider, then guess who plays next.</p>
+
+        <label for="gap">Before an artist plays again: <output id="gapRule"></output></label>
+        <input type="range" id="gap" min="0" max="4" step="1" value="0">
+
+        <p class="progress" id="nextProgress" aria-live="polite"></p>
+        <div class="playlist" id="hiddenPlaylist"></div>
+        <div class="buttons" id="artistButtons"></div>
+        <p id="nextFeedback" aria-live="polite"></p>
+        <button id="newPlaylist">Try another playlist</button>
+
+        <h3 class="easy">How easy is it to guess?</h3>
+        <div class="meter" aria-hidden="true"><div id="gapMeter"></div></div>
+        <p id="gapGuesser"></p>
+      </section>
+
+      <section aria-labelledby="answer-heading">
+        <h2 id="answer-heading">So why doesn't random shuffle feel random?</h2>
+        <p>We think random means evenly mixed. It doesn't. A fair shuffle doesn't care who just played, so the same artist often comes up twice in a row.</p>
+        <p>You can stop that with a rule, but then the next song gets easier to guess. The playlist that feels more random is really less random.</p>
+        <p>Spotify had this problem too. Many listeners felt its fair shuffle wasn't random, so it added a new mode. It makes a few random orders and picks the one that saves recently played songs for later. <a href="https://engineering.atspotify.com/2025/11/shuffle-making-random-feel-more-human">Read how Spotify did it</a>.</p>
+        <p><strong>So if your shuffle plays the same artist twice, it probably isn't broken. That's what random looks like.</strong></p>
+      </section>
     </main>
-    <script src="shuffle.js?v=3"></script>
-    <script src="spot.js?v=3"></script>
-    <script src="coin.js?v=3"></script>
-    <script src="machine.js?v=3"></script>
+    <script src="shuffle.js?v=4"></script>
+    <script src="spot.js?v=4"></script>
+    <script src="coin.js?v=4"></script>
+    <script src="machine.js?v=4"></script>
+    <script src="fix.js?v=4"></script>
   </body>
 </html>
